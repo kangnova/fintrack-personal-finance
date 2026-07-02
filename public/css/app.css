@@ -1,0 +1,763 @@
+/* ============================================================
+   FinTrack — Custom CSS
+   Design System: Clean Blue & White
+   Mobile-First Responsive
+   ============================================================ */
+
+/* ── Google Font Import ─────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── CSS Custom Properties (Design Tokens) ──────────────────── */
+:root {
+    /* Brand Colors */
+    --ft-blue-50:   #eff6ff;
+    --ft-blue-100:  #dbeafe;
+    --ft-blue-200:  #bfdbfe;
+    --ft-blue-400:  #60a5fa;
+    --ft-blue-500:  #3b82f6;
+    --ft-blue-600:  #2563eb;
+    --ft-blue-700:  #1d4ed8;
+    --ft-blue-800:  #1e40af;
+    --ft-blue-900:  #1e3a8a;
+
+    /* Semantic Colors */
+    --ft-primary:        var(--ft-blue-600);
+    --ft-primary-dark:   var(--ft-blue-700);
+    --ft-primary-light:  var(--ft-blue-50);
+
+    /* Functional Colors */
+    --ft-success:   #10b981;
+    --ft-danger:    #ef4444;
+    --ft-warning:   #f59e0b;
+    --ft-income:    #10b981;
+    --ft-expense:   #ef4444;
+
+    /* Neutrals */
+    --ft-white:     #ffffff;
+    --ft-gray-50:   #f8fafc;
+    --ft-gray-100:  #f1f5f9;
+    --ft-gray-200:  #e2e8f0;
+    --ft-gray-400:  #94a3b8;
+    --ft-gray-600:  #475569;
+    --ft-gray-800:  #1e293b;
+
+    /* Typography */
+    --ft-font:      'Inter', system-ui, -apple-system, sans-serif;
+    --ft-fs-xs:     0.75rem;
+    --ft-fs-sm:     0.875rem;
+    --ft-fs-base:   1rem;
+    --ft-fs-lg:     1.125rem;
+    --ft-fs-xl:     1.25rem;
+    --ft-fs-2xl:    1.5rem;
+    --ft-fs-3xl:    1.875rem;
+
+    /* Spacing */
+    --ft-radius:    0.75rem;
+    --ft-radius-sm: 0.5rem;
+    --ft-radius-lg: 1rem;
+    --ft-radius-xl: 1.25rem;
+
+    /* Shadows */
+    --ft-shadow-sm: 0 1px 2px 0 rgba(0,0,0,.05);
+    --ft-shadow:    0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -2px rgba(0,0,0,.05);
+    --ft-shadow-md: 0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -4px rgba(0,0,0,.05);
+    --ft-shadow-lg: 0 20px 25px -5px rgba(0,0,0,.08), 0 8px 10px -6px rgba(0,0,0,.05);
+
+    /* Navbar */
+    --ft-navbar-height: 64px;
+    --ft-bottom-nav-height: 68px;
+}
+
+/* ── Base Reset & Typography ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--ft-font);
+    font-size: var(--ft-fs-base);
+    color: var(--ft-gray-800);
+    background-color: var(--ft-gray-50);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: var(--ft-bottom-nav-height); /* Space for mobile bottom nav */
+}
+
+@media (min-width: 992px) {
+    body { padding-bottom: 0; }
+}
+
+/* ── NAVBAR ─────────────────────────────────────────────────── */
+.ft-navbar {
+    background: linear-gradient(135deg, var(--ft-blue-700) 0%, var(--ft-blue-600) 100%);
+    height: var(--ft-navbar-height);
+    border-bottom: 1px solid var(--ft-blue-800);
+    box-shadow: var(--ft-shadow-md);
+    z-index: 1030;
+}
+
+.ft-brand-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,.2);
+    border-radius: var(--ft-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    backdrop-filter: blur(4px);
+}
+
+.ft-brand-icon--sm {
+    width: 30px;
+    height: 30px;
+    font-size: 0.875rem;
+}
+
+.ft-brand-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+}
+
+.ft-nav-link {
+    color: rgba(255,255,255,.8) !important;
+    font-size: var(--ft-fs-sm);
+    font-weight: 500;
+    padding: 0.45rem 0.85rem !important;
+    border-radius: var(--ft-radius-sm);
+    transition: all .2s ease;
+}
+
+.ft-nav-link:hover,
+.ft-nav-link.active {
+    color: white !important;
+    background: rgba(255,255,255,.18);
+}
+
+.ft-btn-add {
+    background: white;
+    color: var(--ft-primary);
+    font-size: var(--ft-fs-sm);
+    font-weight: 600;
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--ft-radius);
+    border: none;
+    transition: all .2s ease;
+    box-shadow: var(--ft-shadow-sm);
+}
+
+.ft-btn-add:hover {
+    background: var(--ft-blue-50);
+    color: var(--ft-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--ft-shadow);
+}
+
+/* ── OFFCANVAS SIDEBAR ──────────────────────────────────────── */
+.ft-offcanvas {
+    background: linear-gradient(180deg, var(--ft-blue-800) 0%, var(--ft-blue-900) 100%);
+    width: 280px !important;
+}
+
+.ft-sidebar-nav { padding: 0.5rem; }
+
+.ft-sidebar-link {
+    color: rgba(255,255,255,.75) !important;
+    font-weight: 500;
+    padding: 0.75rem 1rem !important;
+    border-radius: var(--ft-radius-sm);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all .2s ease;
+}
+
+.ft-sidebar-link:hover {
+    color: white !important;
+    background: rgba(255,255,255,.15);
+}
+
+.ft-sidebar-link i { font-size: 1.1rem; width: 1.25rem; text-align: center; }
+
+/* ── MAIN CONTENT AREA ──────────────────────────────────────── */
+.ft-main { min-height: calc(100vh - var(--ft-navbar-height)); }
+
+/* ── MOBILE BOTTOM NAVIGATION ───────────────────────────────── */
+.ft-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--ft-bottom-nav-height);
+    background: white;
+    border-top: 1px solid var(--ft-gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1020;
+    padding: 0 0.5rem;
+    box-shadow: 0 -4px 12px rgba(0,0,0,.08);
+}
+
+.ft-bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    color: var(--ft-gray-400);
+    text-decoration: none;
+    font-size: var(--ft-fs-xs);
+    font-weight: 500;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--ft-radius-sm);
+    transition: all .2s ease;
+    flex: 1;
+}
+
+.ft-bottom-nav__item i { font-size: 1.25rem; }
+
+.ft-bottom-nav__item:hover,
+.ft-bottom-nav__item.active {
+    color: var(--ft-primary);
+}
+
+.ft-bottom-nav__item--add {
+    background: var(--ft-primary);
+    color: white !important;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    justify-content: center;
+    flex: none;
+    box-shadow: 0 4px 12px rgba(37,99,235,.4);
+    margin-bottom: 4px;
+}
+
+.ft-bottom-nav__item--add i { font-size: 1.4rem; }
+
+.ft-bottom-nav__item--add:hover {
+    background: var(--ft-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37,99,235,.5);
+}
+
+/* ── CARDS ──────────────────────────────────────────────────── */
+.ft-card {
+    background: white;
+    border-radius: var(--ft-radius-lg);
+    border: 1px solid var(--ft-gray-200);
+    box-shadow: var(--ft-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.ft-card:hover { box-shadow: var(--ft-shadow); }
+
+.ft-card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--ft-gray-100);
+    font-weight: 600;
+    font-size: var(--ft-fs-sm);
+    color: var(--ft-gray-600);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+}
+
+.ft-card-body { padding: 1.25rem; }
+
+/* ── STAT CARDS (Dashboard) ─────────────────────────────────── */
+.ft-stat-card {
+    background: white;
+    border-radius: var(--ft-radius-lg);
+    padding: 1.25rem;
+    border: 1px solid var(--ft-gray-200);
+    box-shadow: var(--ft-shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all .2s ease;
+}
+
+.ft-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ft-shadow-md);
+}
+
+.ft-stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--ft-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.ft-stat-icon--blue    { background: var(--ft-blue-50);   color: var(--ft-primary); }
+.ft-stat-icon--green   { background: #ecfdf5;              color: var(--ft-success); }
+.ft-stat-icon--red     { background: #fef2f2;              color: var(--ft-danger); }
+.ft-stat-icon--amber   { background: #fffbeb;              color: var(--ft-warning); }
+
+.ft-stat-label {
+    font-size: var(--ft-fs-xs);
+    color: var(--ft-gray-400);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+.ft-stat-value {
+    font-size: var(--ft-fs-xl);
+    font-weight: 700;
+    color: var(--ft-gray-800);
+    line-height: 1.2;
+}
+
+/* ── TRANSACTION BADGES ─────────────────────────────────────── */
+.ft-badge-income {
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: var(--ft-fs-xs);
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+}
+
+.ft-badge-expense {
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: var(--ft-fs-xs);
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+}
+
+.ft-amount-income  { color: var(--ft-income);  font-weight: 600; }
+.ft-amount-expense { color: var(--ft-expense); font-weight: 600; }
+
+/* ── TABLES ──────────────────────────────────────────────────── */
+.ft-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--ft-fs-sm);
+}
+
+.ft-table thead th {
+    background: var(--ft-gray-50);
+    color: var(--ft-gray-600);
+    font-weight: 600;
+    font-size: var(--ft-fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--ft-gray-200);
+    white-space: nowrap;
+}
+
+.ft-table tbody td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--ft-gray-100);
+    vertical-align: middle;
+}
+
+.ft-table tbody tr:last-child td { border-bottom: none; }
+
+.ft-table tbody tr:hover { background: var(--ft-gray-50); }
+
+/* ── FORMS ───────────────────────────────────────────────────── */
+.ft-form-control {
+    border: 1.5px solid var(--ft-gray-200);
+    border-radius: var(--ft-radius-sm);
+    padding: 0.65rem 0.9rem;
+    font-family: var(--ft-font);
+    font-size: var(--ft-fs-sm);
+    color: var(--ft-gray-800);
+    transition: border-color .2s ease, box-shadow .2s ease;
+    width: 100%;
+}
+
+.ft-form-control:focus {
+    outline: none;
+    border-color: var(--ft-primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.ft-form-label {
+    font-size: var(--ft-fs-sm);
+    font-weight: 600;
+    color: var(--ft-gray-600);
+    margin-bottom: 0.35rem;
+    display: block;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────────── */
+.ft-btn {
+    font-family: var(--ft-font);
+    font-weight: 600;
+    font-size: var(--ft-fs-sm);
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--ft-radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: all .2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.ft-btn-primary {
+    background: var(--ft-primary);
+    color: white;
+    box-shadow: 0 1px 3px rgba(37,99,235,.3);
+}
+
+.ft-btn-primary:hover {
+    background: var(--ft-primary-dark);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(37,99,235,.35);
+}
+
+.ft-btn-primary:disabled {
+    background: var(--ft-gray-200);
+    color: var(--ft-gray-400);
+    transform: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.ft-btn-outline {
+    background: transparent;
+    color: var(--ft-primary);
+    border: 1.5px solid var(--ft-blue-200);
+}
+
+.ft-btn-outline:hover {
+    background: var(--ft-blue-50);
+    color: var(--ft-primary-dark);
+}
+
+.ft-btn-danger {
+    background: var(--ft-danger);
+    color: white;
+}
+
+.ft-btn-danger:hover {
+    background: #dc2626;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.ft-btn-sm {
+    font-size: var(--ft-fs-xs);
+    padding: 0.35rem 0.75rem;
+}
+
+/* ── PAGE HEADER ─────────────────────────────────────────────── */
+.ft-page-header {
+    margin-bottom: 1.5rem;
+}
+
+.ft-page-title {
+    font-size: var(--ft-fs-2xl);
+    font-weight: 800;
+    color: var(--ft-gray-800);
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+
+.ft-page-subtitle {
+    font-size: var(--ft-fs-sm);
+    color: var(--ft-gray-400);
+    margin-top: 0.25rem;
+}
+
+/* ── ALERT ───────────────────────────────────────────────────── */
+.ft-alert {
+    border-radius: var(--ft-radius);
+    border: none;
+    font-size: var(--ft-fs-sm);
+    font-weight: 500;
+}
+
+/* ── WALLET CARD ─────────────────────────────────────────────── */
+.ft-wallet-card {
+    background: linear-gradient(135deg, var(--ft-blue-600) 0%, var(--ft-blue-800) 100%);
+    color: white;
+    border-radius: var(--ft-radius-xl);
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(37,99,235,.3);
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.ft-wallet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(37,99,235,.4);
+}
+
+.ft-wallet-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+.ft-wallet-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+}
+
+/* ── BUDGET PROGRESS BAR ─────────────────────────────────────── */
+.ft-progress {
+    height: 8px;
+    background: var(--ft-gray-100);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.ft-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+
+.ft-progress-bar--safe     { background: linear-gradient(90deg, #10b981, #34d399); }
+.ft-progress-bar--warning  { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.ft-progress-bar--danger   { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+/* ── PERCENTAGE INPUT (Budget Planner) ───────────────────────── */
+.ft-pct-input {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ft-primary);
+    border: 2px solid var(--ft-blue-200);
+    border-radius: var(--ft-radius-sm);
+    width: 80px;
+    padding: 0.4rem 0.5rem;
+}
+
+.ft-pct-input:focus {
+    border-color: var(--ft-primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+    outline: none;
+}
+
+.ft-pct-input.is-over { border-color: var(--ft-danger); color: var(--ft-danger); }
+
+/* ── TOTAL BAR (Budget Planner) ──────────────────────────────── */
+.ft-total-bar {
+    background: var(--ft-gray-50);
+    border: 1.5px solid var(--ft-gray-200);
+    border-radius: var(--ft-radius);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.ft-total-pct {
+    font-size: 1.75rem;
+    font-weight: 800;
+    transition: color .2s ease;
+}
+
+.ft-total-pct.is-valid  { color: var(--ft-success); }
+.ft-total-pct.is-over   { color: var(--ft-danger); }
+.ft-total-pct.is-under  { color: var(--ft-warning); }
+
+/* ── TYPE TOGGLE (Income/Expense) ────────────────────────────── */
+.ft-type-toggle { display: flex; gap: 0.5rem; }
+
+.ft-type-btn {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid var(--ft-gray-200);
+    border-radius: var(--ft-radius-sm);
+    background: white;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 600;
+    font-size: var(--ft-fs-sm);
+    transition: all .2s ease;
+    color: var(--ft-gray-400);
+}
+
+.ft-type-btn.active-income {
+    border-color: var(--ft-success);
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.ft-type-btn.active-expense {
+    border-color: var(--ft-danger);
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* ── PERIOD FILTER TABS ──────────────────────────────────────── */
+.ft-period-tabs {
+    display: flex;
+    background: var(--ft-gray-100);
+    border-radius: var(--ft-radius-sm);
+    padding: 3px;
+    gap: 2px;
+}
+
+.ft-period-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0.45rem 0.75rem;
+    border-radius: calc(var(--ft-radius-sm) - 2px);
+    font-size: var(--ft-fs-xs);
+    font-weight: 600;
+    color: var(--ft-gray-400);
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.ft-period-tab.active,
+.ft-period-tab:hover {
+    background: white;
+    color: var(--ft-primary);
+    box-shadow: var(--ft-shadow-sm);
+}
+
+/* ── EMPTY STATE ─────────────────────────────────────────────── */
+.ft-empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--ft-gray-400);
+}
+
+.ft-empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: .5; }
+.ft-empty-state p { font-size: var(--ft-fs-sm); }
+
+/* ── UTILITY ─────────────────────────────────────────────────── */
+.text-income  { color: var(--ft-income)  !important; }
+.text-expense { color: var(--ft-expense) !important; }
+
+.ft-divider {
+    height: 1px;
+    background: var(--ft-gray-100);
+    margin: 1rem 0;
+}
+
+/* Responsive: sembunyikan teks di kolom tertentu pada mobile */
+@media (max-width: 575px) {
+    .ft-table .d-none-mobile { display: none !important; }
+    .ft-stat-value { font-size: var(--ft-fs-lg); }
+    .ft-page-title { font-size: var(--ft-fs-xl); }
+}
+
+/* ── ANIMATIONS ──────────────────────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.ft-animate {
+    animation: fadeInUp .35s ease both;
+}
+
+.ft-animate-delay-1 { animation-delay: .05s; }
+.ft-animate-delay-2 { animation-delay: .10s; }
+.ft-animate-delay-3 { animation-delay: .15s; }
+.ft-animate-delay-4 { animation-delay: .20s; }
+
+/* ── BALANCE SHOW / HIDE (M-Banking Style) ───────────────────── */
+
+/* Tombol toggle mata di navbar */
+.ft-balance-toggle-btn {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    color: white;
+    border-radius: var(--ft-radius-sm);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .2s ease;
+    font-size: 1rem;
+    flex-shrink: 0;
+    backdrop-filter: blur(4px);
+}
+
+.ft-balance-toggle-btn:hover {
+    background: rgba(255,255,255,.28);
+    transform: scale(1.05);
+}
+
+.ft-balance-toggle-btn.is-hidden {
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.15);
+    color: rgba(255,255,255,.5);
+}
+
+/* ── Elemen nominal: transisi halus ──────────────────────────── */
+.ft-balance {
+    transition: filter .3s ease, opacity .3s ease;
+    display: inline-block;
+}
+
+/* ── State HIDDEN: blur + opacity ────────────────────────────── */
+body.balance-hidden .ft-balance {
+    filter: blur(10px);
+    opacity: .35;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Cursor hint saat hover di hidden state */
+body.balance-hidden .ft-stat-card:hover .ft-balance,
+body.balance-hidden .ft-wallet-card:hover .ft-balance {
+    filter: blur(10px); /* tetap blur, klik tombol untuk reveal */
+}
+
+/* ── Indikator banner saat balance tersembunyi ───────────────── */
+.ft-hidden-banner {
+    background: linear-gradient(90deg, var(--ft-blue-700), var(--ft-blue-600));
+    color: rgba(255,255,255,.85);
+    text-align: center;
+    font-size: .78rem;
+    font-weight: 500;
+    padding: .4rem 1rem;
+    letter-spacing: .02em;
+    display: none;
+}
+
+body.balance-hidden .ft-hidden-banner {
+    display: block;
+}
+
+/* ── Animasi "reveal" saat klik tampilkan ───────────────────── */
+@keyframes balanceReveal {
+    0%   { filter: blur(10px); opacity: .35; }
+    60%  { filter: blur(2px);  opacity: .7; }
+    100% { filter: blur(0);    opacity: 1; }
+}
+
+body:not(.balance-hidden) .ft-balance {
+    animation: balanceReveal .4s ease both;
+}
